@@ -1,0 +1,22 @@
+You will need to email me when you have changed your survey for me to post on Piazza.
+
+Disclaimer: in the process of constructing feedback, I recorded my audio and got AI to rephrase my feedback in a concise, clear manner so that I can mark faster + you get more detailed feedback. I did not run any of the assignments through AI.
+
+Survey introduction (I have edited this.)
+You state that responses will be confidential. Please avoid that wording, because it does not accurately describe how the responses are handled. It is enough to say that you will not collect names, student numbers, or email addresses.
+
+Comparison of means (simple test)
+You describe your simple test as comparing average academic performance across students with different health or lifestyle related behaviors. A comparison of means is meant for two distinct groups. Your questionnaire mostly asks quantitative questions rated on a scale, so I do not see any categories that would define the groups you are comparing. As described, your analysis sounds like simple linear regression instead. Please either identify the two groups you plan to compare or choose a simple method that matches your data.
+
+Gift card
+I want students to give as little identifying information as possible. Please do not collect contact details for the gift card. Instead, randomly select course-specific IDs on your end and send them to me, and I will distribute the prizes. Some groups could accidentally commit email addresses to GitHub, and that data would not be confidential.
+
+Questions 1, 2, and 8
+These questions can be turned into numeric responses. Some of them currently offer many range categories (more than eight in places), which is a big range for students to pick from. Please ask students to type in a number instead. Wider ranges of values give you more to work with, since your data is quantitative.
+
+Questions 3 to 6 (rating scales)
+Please widen your scales to 1 to 7 or 1 to 10. Larger scales give you better data for your analysis.
+
+(-0.1 for questionnaire design)
+
+0.9/1
