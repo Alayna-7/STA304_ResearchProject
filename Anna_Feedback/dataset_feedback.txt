@@ -1,0 +1,11 @@
+File format
+You did not submit your dataset as a CSV or XLSX file. You submitted it in a different, unclear format, and I had to convert it myself to add it to the GitHub repository. Please submit your data in a standard format going forward. 
+
+GPA cleaning
+Your data does not appear to be fully cleaned. Based on your updated proposal, you plan to use GPA in methods like linear regression, which calls for it to be treated as a quantitative variable. Right now it does not look ready for that. Please recode the GPA ranges to their midpoints rather than leaving them as categories. (-0.05)
+
+Student ID
+One entry in studentID is a URL, most likely to the student's survey. This is not a valid response and should have been identified and cleaned out.
+
+0.95/1
+
