@@ -1,0 +1,515 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{fvextra}  % Required for formatting
+\usepackage{float}  % Formatting Tables/Graphs
+\usepackage{hyperref} % Formatting links
+
+\title{STA304 Exploratory Data Analysis - Student Health \& Academic Success}
+\author{P-value Pirates}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+Our exploratory data analysis examined the relationship between student’s academic performance and several external variables, by measuring their estimated cumulative grade point average (CGPA), daily sleep, weekly time exercising, eating habits, weekly time studying, social satisfaction, stress, and weather influences. In particular we aim to answer our research questions: \\ \\
+\indent 1. Is there a relation between student’s lifestyle habits (sleep, nutrition, activity levels) and their academic performance? \\
+\indent 2. Is there a relation between a student’s perceived stress levels and their academic performance?\\
+\indent 3. Is there a relation between a student’s social-environmental factors (social and climate conditions) and academic performance?\\
+
+\noindent These variables we have collected information on will aim to help us draw conclusions to the questions presented above. Our survey population was our STA304 class, with a final sample size of fifty-eight.
+
+\noindent Overleaf link: 
+
+\noindent \url{https://www.overleaf.com/project/6adec6ff98e1731c2132aaf2/share\#dad95a61e6ff618533210d66d50fde682d3f894c603a1f41}
+
+\section{Summary Statistics}
+\begin{table}[H]
+\centering
+\caption{Summary Statistics for Quantitative Variables}
+\label{tab:quant_stats}
+\small
+\begin{tabular}{lrrrrrr}
+\hline
+Variable & Median & Mean & SD & IQR & Range & n \\
+\hline
+Sleep Time & 7.13 & 7.40 & 1.27 & 1.00 & (5, 11) & 58 \\
+Exercise Time & 4.00 & 7.84 & 18.93 & 6.00 & (0, 140) & 58 \\
+Weather Negativity & 5.00 & 4.98 & 2.83 & 5.00 & (1, 10) & 58 \\
+Social Satisfaction & 7.00 & 6.26 & 2.53 & 4.00 & (1, 10) & 58 \\
+Eating Quality & 4.00 & 4.52 & 2.47 & 4.25 & (1, 10) & 58 \\
+Perceived Stress & 8.00 & 7.64 & 1.95 & 3.00 & (2, 10) & 58 \\
+Study Time & 15.00 & 17.09 & 10.92 & 11.50 & (4, 50) & 58 \\
+Estimated CGPA & 3.25 & 3.05 & 0.52 & 0.50 & (1.75, 3.75) & 58 \\
+\hline
+\end{tabular}
+\end{table}
+
+
+\begin{table}[H]
+\centering
+\caption{Frequency Table of Qualitative Variables}
+\label{tab:qual_stats}
+\scriptsize
+\begin{tabular}{llrrrr}
+\hline
+Variable & Value & N & Raw \% & Valid \% & Cumulative \% \\
+\hline
+CGPA & 1.5--1.99 & 2 & 3.45 & 3.45 & 3.45 \\
+ & 2.0--2.49 & 5 & 8.62 & 8.62 & 12.07 \\
+ & 2.5--2.99 & 20 & 34.48 & 34.48 & 46.55 \\
+ & 3.0--3.49 & 18 & 31.03 & 31.03 & 77.59 \\
+ & 3.5--4.0 & 13 & 22.41 & 22.41 & 100.00 \\
+\hline
+Factors Affecting & Extracurriculars/Commitments & 10 & 17.24 & 25.00 & -- \\
+Performance & Academics & 11 & 18.97 & 27.50 & -- \\
+ & Lifestyle/Health & 13 & 22.41 & 32.50 & -- \\
+ & Mental Health & 15 & 25.86 & 37.50 & -- \\
+ & Unusable & 2 & 3.45 & NA & -- \\
+ & Missing & 16 & 27.59 & NA & -- \\
+\hline
+\end{tabular}
+\end{table}
+
+The mean and median values are relatively similar for most of the quantitative variables. However, exercise time shows a significant difference between its mean (7.84) and median (4.00) with high standard deviation (18.93). This is accompanied by a maximum of 140 hours per week suggesting a potential outlier, or a data-entry error. Perceived stress was also relatively high, with a mean and median of 7.64 and 8.00 respectively. The most common CGPA categories were 2.5-2.99 (34.48\%) and 3.0-3.49 (31.03 \%). Furthermore, lifestyle/health and mental health were the most frequency identified themes affecting student academic performance.
+
+
+\section{Graphs}
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{SleepVSCGPA.png}
+    \caption{Relationship between sleep duration and estimated cumulative grade point average (CGPA). This scatter plot illustrates the relationship between average sleep duration in hours and estimated CGPA. The regression line is nearly horizontal, indicating an extremely weak positive correlation.}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{ExerciseVSCGPA.png}
+    \caption{Relationship between exercise duration and estimated CGPA. This scatter plot examines the relationship between weekly exercise duration in hours and estimated CGPA. The regression results indicate an extremely weak positive correlation. This dataset contains an outlier, in which a value of 140 hours of exercise per week may represent an extreme case or a reporting error. As this data point could influence the regression line, results should be interpreted with caution.}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{FoodVSCGPA.png}
+    \caption{Figure 3: Relationship between diet quality and estimated CGPA. This chart displays the relationship between students' self reported diet quality and their estimated CGPA. The regression results show a weak negative correlation. It suggests within this sample, students who reported better dietary habits did not necessarily achieve higher CGPAs. Given that "diet quality" is self-reported and may be interpreted differently by individual students, it is difficult to draw definitive conclusions based on this relationship.}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{StudyVSCGPA.png}
+    \caption{Relationship Between Study Duration and Estimated CGPA. This scatter plot illustrates the relationship between students' self reported study duration in hours and their estimated cumulative grade point average (CGPA). The regression results indicate a very weak negative correlation, suggesting longer study duration does not necessarily correspond to a higher CGPA.}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{StressVSCGPA.png}
+    \caption{Perceived Stress and Estimated Cumulative Grade Point Average (CGPA) This scatter plot examines the relationship between perceived stress levels and estimated Cumulative Grade Point Average (CGPA). The regression line is in a downward trend as a negative correlation, demonstrating that students who report higher levels of stress tend to have a lower CGPA.}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{SocialVSCGPA.png}
+    \caption{Social Satisfaction vs. Estimated Cumulative Grade Point Average (CGPA). This scatter plot illustrates the relationship between students' social satisfaction and their estimated cumulative grade point average (CGPA). Regression analysis reveals a weak negative correlation, suggesting that students with higher social satisfaction do not necessarily have a higher CGPA. Social satisfaction is inherently subjective, and individual students hold varying expectations regarding their social lives. Therefore, the observed relationship should not be interpreted as evidence that "higher social satisfaction leads to poorer academic performance."}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{WeatherVSCGPA.png}
+    \caption{Weather-Related Disruption and Estimated Cumulative Grade Point Average (CGPA). This scatter plot examines whether there are differences in the estimated cumulative grade point average (CGPA) among students who reported being significantly negatively affected by the weather conditions. Regression analysis reveals a weak negative correlation, suggesting that a higher degree of weather-related disruption may be associated with slightly lower academic performance.}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{PerformanceInfluencers.png}
+    \caption{Factors Influencing Academic Performance Based on Student Feedback. This bar chart summarizes the factors that students identified as influencing their academic performance. It indicates that students recognize both academic and nonacademic factors as having a significant impact on their academic performance. Students can be placed in multiple groups depending on their answer, percentages do not equal 100\%}
+    \label{fig:placeholder}
+\end{figure}
+
+\section{Model Assumptions}
+To ensure our models' validity, we must check for assumptions and any violations. Given the three points of our research questions, we will check the following:
+1. Students' lifestyle habits vs. Academic performance
+2. Students' perceived stress levels vs. Academic performance
+3. Students' socio-environmental factors vs. Academic performance
+
+\subsection{Students' lifestyle habits vs. Academic Performance}
+
+As a group, we decided to test a multiple linear regressions for lifestyle habits (sleep, nutrition, and exercise) due to how similar they are as a group and their benefits. 
+
+Below is a graph of linearity.
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{mode1_linearity.png}
+    \caption{Linearity validation: CGPA = numbers of hours slept + number of hours exercise + nutrition satisfaction}
+    \label{fig:placeholder}
+\end{figure}
+
+The above figure displays a moderate curved-shape curve. This means that our model presents a non-linear relationship between lifestyle habits and academic performance. This means academic peformance does that increase with more sleep, exercise, and nutrition. Instead, it reaches an optimal peak or diminishing returns.
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{model1_variance.png}
+    \caption{Homogeneity of Variance}
+    \label{fig:placeholder}
+\end{figure}
+
+The above figure violates the assumption of homogeneity of variance appears to be violated. The green line is noticeably curved across all points. The blue data points forming downwards creates the downwards slope near the end, meaning that  We also see that some data points are outside the shaded region (confidence interval), meaning that our estimates near those data points are less reliable. We can conclude that the variances are unequal.
+
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{model1_normality_residuals.png}
+    \caption{Normality Residuals}
+    \label{fig:placeholder}
+\end{figure}
+
+The above figure shows that the data points do not noticeably follow the straight horizontal line. Although the data points fall relatively close to each other per group, we see that they are vastly skewed altogether. The normality assumption is violated because the data is not continuous.
+
+
+\subsection{Students' perceived stress levels vs. Academic performance}
+
+We performed the same tests we did in our previous research question.
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{model2_variance.png}
+    \caption{Homogeneity of variance}
+    \label{fig:placeholder}
+\end{figure}
+
+The above figure has a vastly different display from our past graph. We can see that the line is horizontal and flat, meaning our assumption has been met. This means that the variances are equal. The higher stress level a student experiences, the loer their GPA is. However, this graph appears like this because there is only one group (the perceived stress levels) being compared.
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{model2_normality.png}
+    \caption{Enter Caption}
+    \label{fig:placeholder}
+\end{figure}
+
+The above figure shows a non-continuous shape, meaning that the normality assumption does not hold.
+
+
+\subsection{Students' socio-environmental factors vs. Academic performance}
+
+We apply the same model assumptions to determine a relationship between students' socio-environmental factors (weather quality and social sanctification) and academic performance. We used a multiple linear regression to group the similarities of socio-environmental factors 
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{model3_linearity.png}
+    \caption{}
+    \label{fig:placeholder}
+\end{figure}
+
+The above figure presents a subtle curved line, where the ends of the line are visible. The right end dives downward instead of approaching the flat line. This means that the linearity assumption is violated. However, the ends of the line demonstrates that students' have a physical and mental limit. The more a student socialities or consistently attends classes in negative weather conditions, their grades starts to diminish.
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{model3_variance.png}
+    \caption{Homogeneity of Variance}
+    \label{fig:placeholder}
+\end{figure}
+
+The above figure displays data points scattered significantly. Majority of the data points fall outside the confidence interval (shaded region). The green line is visibly not a straight, horizontal line, meaning our assumption is violated. 
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{model3_normality.png}
+    \caption{Normality of Residuals}
+    \label{fig:placeholder}
+\end{figure}
+
+The above figure displays data points not falling horizontal relative to the green line. This means our assumption is violated.
+
+
+\section{Statistic Tests}
+The two quantitative data tests we will be conducting are correlation test  between the self reported CGPAs of students and their precised stress levels, linear regression tests for sleep, exercise, eating habits, and time spent studying as they relate to student's self reported CGPAs, and the linear regression \\
+
+
+\noindent\textbf{Correlation Test as reported by R:}
+\begin{Verbatim}[breaklines=true, fontsize=\small]
+Effect sizes were labelled following Funder's (2019) recommendations.
+
+The Pearson's product-moment correlation between clean$perceived_stress and clean$CGPA_numeric is negative, statistically not significant, and small (r = -0.16, 95% CI [-0.40, 0.10], t(56) = -1.20, p = 0.236)
+\end{Verbatim}
+
+\noindent\textbf{Multiple Linear Regression Test for lifestyle as reported by R:}
+\begin{Verbatim} [breaklines=true, fontsize=\small]
+We fitted a linear model (estimated using OLS) to predict CGPA_numeric with sleep_time, exercise_time,
+eating_quality and study_time (formula: CGPA_numeric ~ sleep_time + exercise_time + eating_quality +
+study_time). The model explains a statistically not significant and weak proportion of variance (R2 = 0.03,
+F(4, 53) = 0.41, p = 0.803, adj. R2 = -0.04). The model's intercept, corresponding to sleep_time = 0,
+exercise_time = 0, eating_quality = 0 and study_time = 0, is at 3.05 (95% CI [2.16, 3.95], t(53) = 6.84, p <
+.001). Within this model:
+
+  - The effect of sleep time is statistically non-significant and positive (beta = 0.02, 95% CI [-0.09, 0.14],
+t(53) = 0.42, p = 0.673; Std. beta = 0.06, 95% CI [-0.22, 0.34])
+  - The effect of exercise time is statistically non-significant and positive (beta = 1.73e-03, 95% CI
+[-5.81e-03, 9.26e-03], t(53) = 0.46, p = 0.648; Std. beta = 0.06, 95% CI [-0.21, 0.34])
+  - The effect of eating quality is statistically non-significant and negative (beta = -0.03, 95% CI [-0.10,
+0.03], t(53) = -1.15, p = 0.255; Std. beta = -0.16, 95% CI [-0.45, 0.12])
+  - The effect of study time is statistically non-significant and negative (beta = -2.46e-03, 95% CI [-0.02,
+0.01], t(53) = -0.38, p = 0.709; Std. beta = -0.05, 95% CI [-0.33, 0.22])
+
+Standardized parameters were obtained by fitting the model on a standardized version of the dataset. 95%
+Confidence Intervals (CIs) and p-values were computed using a Wald t-distribution approximation.
+
+Check for Multicollinearity
+Low Correlation
+
+                Term  VIF   VIF 95% CI adj. VIF Tolerance Tolerance 95% CI
+sleep_time      1.10 [1.00, 1.27]   1.05    0.91     [0.78, 1.00]
+exercise_time   1.02 [1.00, 1.09]   1.01    0.98     [0.92, 1.00]
+eating_quality  1.12 [1.00, 1.31]   1.06    0.89     [0.76, 1.00]
+study_time      1.03 [1.00, 1.12]   1.01    0.97     [0.89, 1.00]
+\end{Verbatim}
+
+\noindent\textbf{Multiple Linear Regression Test for social/eco as reported by R:}
+\begin{Verbatim}[breaklines=true, fontsize=\small]
+We fitted a linear model (estimated using OLS) to predict CGPA_numeric with social_satisfaction and
+weather_negatively (formula: CGPA_numeric ~ social_satisfaction + weather_negatively). The model explains a
+statistically not significant and weak proportion of variance (R2 = 0.03, F(2, 55) = 0.84, p = 0.438, adj. R2
+= -5.74e-03). The model's intercept, corresponding to social_satisfaction = 0 and weather_negatively = 0, is
+at 3.30 (95% CI [2.89, 3.72], t(55) = 15.85, p < .001). Within this model:
+
+  - The effect of social satisfaction is statistically non-significant and negative (beta = -0.02, 95% CI
+[-0.08, 0.03], t(55) = -0.87, p = 0.389; Std. beta = -0.12, 95% CI [-0.39, 0.15])
+  - The effect of weather negatively is statistically non-significant and negative (beta = -0.02, 95% CI
+[-0.07, 0.03], t(55) = -0.82, p = 0.418; Std. beta = -0.11, 95% CI [-0.38, 0.16])
+
+Standardized parameters were obtained by fitting the model on a standardized version of the dataset. 95%
+Confidence Intervals (CIs) and p-values were computed using a Wald t-distribution approximation.
+
+
+Check for Multicollinearity
+Low Correlation
+
+              Term  VIF   VIF 95% CI adj. VIF Tolerance Tolerance 95% CI
+social_       1.02 [1.00, 1.17]   1.01   0.98   [0.86, 1.00]
+satisfaction 
+weather_      1.02 [1.00, 1.17]   1.01   0.98   [0.86, 1.00]
+negatively  
+  
+\end{Verbatim}
+
+\noindent In conclusion, neither test revealed anything statistically significant about the relationship between student academic success and their lifestyle habits or perceived stress. With our limited sample size (n=58), our confidence intervals are too wide and conclusions cannot be drawn from our data.
+
+\section{Conclusion}
+Overall, the exploratory analysis reveals different stages in the relationships between estimated CGPA and the two explanatory variables. The average sleep duration appears to have little linear association with academic performance, while perceived stress exhibits a negative association. Since the data were collected through a survey, students may not have reported their sleep hours, stress levels, or CGPAs accurately. Additionally, academic performance can be influenced by many other factors, such as study time and course difficulty in different majors, which were not considered in this analysis. While we have found these patterns they can not actually be used to draw any conclusions as none of our tests are statistically significant. 
+
+\section{Appendix}
+
+\begin{Verbatim}[breaklines=true, fontsize=\small]
+# Load libraries
+library(tidyverse)
+library(easystats)
+library(performance)
+library(car)
+
+# Load data from csv file
+datf <- read_csv("StudentHealth_vs_ AcademicSuccess_(STA304_ P-value Pirates)_DataCollection.csv")
+
+# check of the data
+head(datf)
+
+# Recode CGPA ranges to numeric midpoints
+clean <- datf
+
+clean <- clean %>%
+  mutate(CGPA_numeric = case_source <- case_when(
+    CGPA == "1.5 ~ 1.99" ~ 1.75,
+    CGPA == "2.0 ~ 2.49" ~ 2.25,
+    CGPA == "2.5 ~ 2.99" ~ 2.75,
+    CGPA == "3.0 ~ 3.49" ~ 3.25,
+    CGPA == "3.5 ~ 4.0"  ~ 3.75,
+    TRUE ~ NA_real_
+  ))
+
+# Rubric Part 1 ~ Summary Statistics 
+
+# Quantitative stats (mean, median, sd, iqr)
+quant_items <- c("sleep_time", "exercise_time", "weather_negatively", 
+                 "social_satisfaction", "eating_quality", "perceived_stress", 
+                 "study_time", "CGPA_numeric")
+
+summary_table <- datawizard::describe_distribution(clean[quant_items], centrality = c("mean", "median")) %>%
+  select(-Skewness, -Kurtosis, -n_Missing, -MAD)
+
+print(summary_table)
+
+# Qualitative stats (counts and percentages)
+
+## NOTE: Original code is not surrounded by white space for the keywords, this was added in for ensure the text remained on the page in latex. "| club | sport | team |" originally: "|club|sport|team|"##
+
+keywords <- list(
+  "Code 1: Extracurriculars/Commitments" = "job| work(ing)?  (part|full) | shift | club | sport | team | volunteer | extracurricular | commit | family | responsib | commut | internship | co-?op | society | practice",
+  "Code 2: Academics" = "course | class | exam | test | assignment | workload | difficult | professor | lecture | grade | homework | deadline | study | studying | major | program | content | midterm",
+  "Code 3: Lifestyle/Health" = "sleep | diet | eat | food | exercise | gym | sick | ill | health | tired | fatigue | injur | routine | social | friends | sociali | party | drink | time management",
+  "Code 4: Mental Health" = "depress | anxi | stress | mental | burn ?out | overwhelm | panic | therapy | adhd | motivat | lonel | sad | worr | pressure"
+)
+
+txt <- str_to_lower(str_squish(clean$factors_affecting_performance))
+
+flags <- map_dfc(keywords, ~ str_detect(txt, regex(.x, ignore_case = TRUE))) %>%
+  set_names(names(keywords))
+
+coded <- bind_cols(clean %>% select(factors_affecting_performance), flags)
+
+n_resp <- sum(!is.na(txt))
+
+theme_counts <- tibble(
+  theme = names(keywords),
+  n = map_int(names(keywords), ~ sum(flags[[.x]], na.rm = TRUE))
+) %>%
+  mutate(percentage = round(n / n_resp * 100, 2))
+
+print(theme_counts)
+
+
+//*# Rubric Part 2 ~ Graphs & Tables
+
+# Graphs 1-4: Multiple Linear Regression for Sleep VS Estimated CGPA, 
+#     Exercise VS Estimated CGPA, Eating Habits vs Estimated CGPA
+#     Study Time VS Estimated CGPA
+
+ggplot(clean, aes(x = sleep_time, y = CGPA_numeric)) +
+  geom_point(color = "pink", size = 2.5, alpha = 0.7) +
+  geom_smooth(method = "lm", color = "blue", se = TRUE) +
+  labs(
+    title = "Sleep Time vs Estimated CGPA",
+    x = "Average Sleep Time (Hours)",
+    y = "Estimated CGPA (Midpoint)"
+  ) +
+  theme_minimal()
+
+ggplot(clean, aes(x = exercise_time, y = CGPA_numeric)) +
+  geom_point(color = "pink", size = 2.5, alpha = 0.7) +
+  geom_smooth(method = "lm", color = "blue", se = TRUE) +
+  labs(
+    title = "Exercise Time vs Estimated CGPA",
+    x = "Average Exercise Time (Hours)",
+    y = "Estimated CGPA (Midpoint)"
+  ) +
+  theme_minimal()
+
+ggplot(clean, aes(x = eating_quality, y = CGPA_numeric)) +
+  geom_point(color = "pink", size = 2.5, alpha = 0.7) +
+  geom_smooth(method = "lm", color = "blue", se = TRUE) +
+  labs(
+    title = "Perceived Eating Quaity vs Estimated CGPA",
+    x = "Perceived Eating Quality",
+    y = "Estimated CGPA (Midpoint)"
+  ) +
+  theme_minimal()
+
+ggplot(clean, aes(x = study_time, y = CGPA_numeric)) +
+  geom_point(color = "pink", size = 2.5, alpha = 0.7) +
+  geom_smooth(method = "lm", color = "blue", se = TRUE) +
+  labs(
+    title = "Self-Reported Study Time vs Estimated CGPA",
+    x = "Study Time (Hours)",
+    y = "Estimated CGPA (Midpoint)"
+  ) +
+  theme_minimal()
+
+# Graph 5: Perceived Stress vs Estimated CGPA
+ggplot(clean, aes(x = perceived_stress, y = CGPA_numeric)) +
+  geom_point(color = "green", size = 2.5, alpha = 0.7) +
+  geom_smooth(method = "lm", color = "blue", se = TRUE) +
+  labs(
+    title = "Perceived Stress vs Estimated CGPA",
+    x = "Perceived Stress Score",
+    y = "Estimated CGPA (Midpoint)"
+  ) +
+  theme_minimal()
+
+# Graph 6: Student's reported most significant reason for academic performance
+ggplot(theme_counts, aes(x = n, y = reorder(theme, n))) +
+  geom_col(fill = "lightgreen") +
+  geom_text(aes(label = paste0(n, " (", percentage, "%)")), hjust = -0.1) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.25))) +
+  labs(title = "Themes in Reported Reasons for Academic Performance",
+       x = "Number of participants", y = NULL) +
+  theme_minimal()
+
+# Graphs 7-8: Multiple Linear Regression for student's social life and the weather
+ggplot(clean, aes(x = social_satisfaction, y = CGPA_numeric)) +
+  geom_point(color = "orange", size = 2.5, alpha = 0.7) +
+  geom_smooth(method = "lm", color = "red", se = TRUE) +
+  labs(
+    title = "Social Satisfaction vs Estimated CGPA",
+    x = "Social Satisfaction",
+    y = "Estimated CGPA (Midpoint)"
+  ) +
+  theme_minimal()
+
+ggplot(clean, aes(x = weather_negatively, y = CGPA_numeric)) +
+  geom_point(color = "orange", size = 2.5, alpha = 0.7) +
+  geom_smooth(method = "lm", color = "red", se = TRUE) +
+  labs(
+    title = "Weather Interruptions vs Estimated CGPA",
+    x = "Weather Interruptions",
+    y = "Estimated CGPA (Midpoint)"
+  ) +
+  theme_minimal()
+
+
+# Rubric Part 3 ~ Model Assumptions
+
+# Checking for linearity between lifestyle (sleep, nutrition, activity levels) habits and academic perforamnce
+
+model <- lm(CGPA_numeric ~ sleep_time + exercise_time + eating_quality, data = clean)
+
+# model assumptions for mulitple linear regression
+plot(check_model(model, panel = FALSE))
+report(model)
+
+# check model assumptions for individual independant varibles
+windows(width = 10, height = 8)
+crPlots(model)
+
+
+#######################################################
+
+# Checking for model assumption of perceived stress levels and academic performance
+
+model2 <- lm(CGPA_numeric ~ perceived_stress, data = clean)
+plot(check_model(model2, panel = FALSE))
+report(model2)
+
+########################################################
+
+# Checking for model assumption of socio-environmental factors
+model3 <- lm(CGPA_numeric ~ weather_negatively + social_satisfaction, data = clean)
+
+# model assumptions for mulitple linear regression
+plot(check_model(model3, panel = FALSE))
+report(model3)
+
+# check model assumptions for individual independant varibles
+windows(width = 10, height = 8)
+crPlots(model3)
+
+
+# Rubric Part 4 ~ Statistical Tests
+
+# Multiple Linear Regression
+model <- lm(CGPA_numeric ~ sleep_time + exercise_time + eating_quality + study_time, data = clean)
+report::report(model)
+performance::check_collinearity(model)
+
+model2 <- lm(CGPA_numeric ~ social_satisfaction + weather_negatively, data = clean)
+report::report(model2)
+performance::check_collinearity(model2)
+
+# Correlation Test
+ct <- cor.test(clean$perceived_stress, clean$CGPA_numeric)
+report::report(ct)
+
+\end{Verbatim}
+
+\end{document}
