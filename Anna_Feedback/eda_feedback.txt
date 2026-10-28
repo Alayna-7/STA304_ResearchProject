@@ -1,0 +1,25 @@
+STA304 Exploratory Data Analysis Feedback
+
+Overall, I do not have a major problem with your report. The issues are slight formatting points.
+
+Disclaimer: in the process of constructing feedback, I recorded my audio and got AI to rephrase my feedback in a concise, clear manner so that I can mark faster + you get more detailed feedback. I did not run any of the assignments through AI.
+
+Reporting the regression results
+
+I see you used report::report(), which I recommended. It is fine for the correlation tests, since each one reports only a little. For the multiple linear regression, though, the output reports a lot at once, and it is hard to read. There are many beta coefficients and many p-values, and not all of them are significant. Some p-values are around 0.8, and others are small. A table would present these results much better, with one row per predictor and columns for the coefficient, confidence interval, and p-value, like the table you would get from summary() of a model fitted with lm().
+
+You do include a table later on, but since you are using LaTeX, format your tables in LaTeX instead of leaving them as R output. It would be easier to read. The report::report() output is useful for helping you write things up, but I expect you to rewrite and format the results instead of pasting the output.
+
+Conclusion
+
+You say neither test revealed anything statistically significant about the relationship between student academic success and lifestyle habits or perceived stress. After going through the p-values, I think your conclusion is correct. It was hard to confirm from the long output, and a table would make it much easier for the reader to check.
+
+Margins
+
+Your left and right margins are also too large.
+
+Grade breakdown
+
+No marks were deducted.
+
+Total (2 / 2)
