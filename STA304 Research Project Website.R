@@ -24,6 +24,20 @@ responses <- subset(
   perceived_stress %in% 1:10 & is.finite(CGPA_numeric)
 )
 
+# Thematic coding from our final report for filtering
+keywords <- list(
+  "Extracurriculars/Commitments" =
+    "job|work(ing)?(part|full)|shift|club|sport|team|volunteer|extracurricular|commit|family|responsib|commut|internship|co-?op|society|practice",
+  
+  "Academics" =
+    "course|class|exam|test|assignment|workload|difficult|professor|lecture|grade|homework|deadline|study|studying|major|program|content|midterm",
+  
+  "Lifestyle/Health" =
+    "sleep|diet|eat|food|exercise|gym|sick|ill|health|tired|fatigue|injur|routine|social|friends|sociali|party|drink|time management",
+  
+  "Mental Health" =
+    "depress|anxi|stress|mental|burn ?out|overwhelm|panic|therapy|adhd|motivat|lonel|sad|worr|pressure"
+)
 
 # UI design
 
@@ -44,37 +58,81 @@ ui <- page_fluid(
         
   )),
   
-
+  # Filtering and display controls
+  # We can filter based on academic performance factors, and select which graphs we want to display.
+  card(
+    card_header(h5("Filtering & Display Controls")),
+    
+    # For filtering performance factors
+    layout_columns(
+      selectInput(
+        "filter_variable",
+        "Factors affecting academic performance", 
+        choices = c(
+          "All respondents",
+          "Extracurriculars/Commitments",
+          "Academics",
+          "Lifestyle/Health",
+          "Mental Health"
+        ),
+        selectize = FALSE
+      ),
+      
+      # For selecting which graphs we display
+      selectInput(
+        "graph_display",
+        "Display graphs",
+        choices = c(
+          "Both graphs" = "both",
+          "Graph 1 only" = "graph1",
+          "Graph 2 only" = "graph2"
+        )
+      ),
+      
+      col_widths = c(6,6)
+    ),
+    
+    textOutput("respondent_count"),
+    actionButton("reset_filters", "Reset filters")
+  ),
   
   # Graph 1
-  layout_columns(
-    card(card_header(h5("Card 1")),
-         checkboxInput("show_overlap", "Spread out overlapping dots", value = TRUE),
-         checkboxInput("show_trend", "Show trend line", value = FALSE),
-         radioButtons("axis_scale", "Y-axis scale",
-                      choices = c("Full (0-4)" = "full", "Zoomed (1.5-4)" = "zoom"),
-                      inline = TRUE),
-         selectInput("point_colour", "Dot colour",
-                     choices = c("Blue-Purple" = "#7e91fc", "Light Green" = "#60c498", "Cherry Red" = "#c46093", "Purple" = "#8b60c4"))         
-         ),
-    card(card_header(h5("Perceived stress vs estimated CGPA")),
-         textOutput("stress_summary"),
-         plotOutput("stress_plot"),
-         textOutput("reading_note")
-         ),
-    col_widths = c(4, 8)
+  conditionalPanel(
+    condition = "input.graph_display == 'both' || input.graph_display == 'graph1'",
+  
+    layout_columns(
+      card(card_header(h5("Card 1")),
+           checkboxInput("show_overlap", "Spread out overlapping dots", value = TRUE),
+           checkboxInput("show_trend", "Show trend line", value = FALSE),
+           radioButtons("axis_scale", "Y-axis scale",
+                        choices = c("Full (0-4)" = "full", "Zoomed (1.5-4)" = "zoom"),
+                        inline = TRUE),
+           selectInput("point_colour", "Dot colour",
+                       choices = c("Blue-Purple" = "#7e91fc", "Light Green" = "#60c498", "Cherry Red" = "#c46093", "Purple" = "#8b60c4"))         
+           ),
+      card(card_header(h5("Perceived stress vs estimated CGPA")),
+           textOutput("stress_summary"),
+           plotOutput("stress_plot"),
+           textOutput("reading_note")
+           ),
+      col_widths = c(4, 8)
+    )
   ),
   
   # Significance Testing
   card(p("Table + Explanation")),
   
   # Graph 2
-  layout_columns(
-    card(card_header(h5("Graph")),
-    ),
-    card(card_header(h5("Side"))
-    ),
-    col_widths = c(8, 4)
+  conditionalPanel(
+    condition = "input.graph_display == 'both' || input.graph_display == 'graph2'",
+    
+    layout_columns(
+      card(card_header(h5("Graph")),
+      ),
+      card(card_header(h5("Side"))
+      ),
+      col_widths = c(8, 4)
+    )
   ),
   
   # Conclusion
@@ -83,12 +141,67 @@ ui <- page_fluid(
 )
 
 # Server
-server <- function(input, output) {
+server <- function(input, output, session) {
+  # Reset filtering/display controls to default values
+  observeEvent(input$reset_filters, {
+    # Reset filter
+    updateSelectInput(session, "filter_variable", selected = "All respondents")
+    
+    # Reset graph display selection
+    updateSelectInput(session, "graph_display", selected = "both")
+    
+  })
+  
+  # Filter respondents by specified performance factor
+  filtered_data <- reactive({
+    req(input$filter_variable)
+    
+    if (input$filter_variable == "All respondents"){
+      return(survey)
+    }
+    
+    pattern <- keywords[[input$filter_variable]]
+    
+    matches <- grepl(
+      pattern,
+      survey$factors_affecting_performance,
+      ignore.case = TRUE
+    )
+    
+    survey[matches, , drop = FALSE]
+    
+  })
+  
+
+  # Display number of respondents in selected subgroup
+  output$respondent_count <- renderText({
+    sprintf(
+      "Showing %d of %d respondents",
+      nrow(filtered_data()),
+      nrow(survey)
+    )
+  })
+  
   { #Graph 1
     stress <- responses$perceived_stress
     cgpa <- responses$CGPA_numeric
     
     output$stress_plot <- renderPlot({
+      
+      # Retrieve respondents based on the subgroup (stress in this case)
+      # filtered_data() updates based on whatever the user selects for the performance factor drop down.
+      
+      responses <- subset(
+        filtered_data(),
+        perceived_stress %in% 1:10 & is.finite(CGPA_numeric)
+      )
+      
+      # Taking the variables from the filtered data set rather than
+      # the original data set so the plot updates dynamically.
+      stress <- responses$perceived_stress
+      cgpa <- responses$CGPA_numeric
+      
+      
       validate(need(length(stress) > 0, "No complete responses are available."))
       par(bg = "#26222B", col.axis = "#D8D8D8", col.lab = "#D8D8D8",
           col.main = "#D8D8D8", fg = "#D8D8D8")
@@ -133,6 +246,21 @@ server <- function(input, output) {
     })
     
     output$stress_summary <- renderText({
+    
+      # Retrieve respondents based on the subgroup (stress in this case)
+      # filtered_data() updates based on whatever the user selects for the performance factor dropdown.
+      
+      responses <- subset(
+        filtered_data(),
+        perceived_stress %in% 1:10 & is.finite(CGPA_numeric)
+      )
+      
+      # Taking the variables from the filtered data set rather than
+      # the original data set so the plot updates dynamically.
+      # - same thing we did above, except redefined for both functions
+      stress <- responses$perceived_stress
+      cgpa <- responses$CGPA_numeric
+      
       n <- length(stress)
       if (n < 3 || length(unique(stress)) < 2 || length(unique(cgpa)) < 2) {
         return(sprintf(
