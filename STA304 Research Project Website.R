@@ -31,9 +31,20 @@ ui <- page_fluid(
   h1(strong("STA304")),
   h4("Student Health & Academic Success"),
   theme = bs_theme(bg = "#211D25", fg = "#9F4A6C", 
-                   card_bg = "#26222B", card_color = "#D8D8D8"),
+                   card_bg = "#26222B", card_color = "#D8D8D8",
+                   "font-size-base" = "0.8rem",
+                   "h1-font-size" = "2.5rem",
+                   "h4-font-size" = "1.5rem",
+                   "h5-font-size" = "1.25rem"),
   # Introduction
-  card(p("intro to study")),
+  card(p("As UofT students, we know that academic success looks different for everyone. But what factors influecnes one's success? 
+         We surveyed 58 STA304 students (through simple random sampling) to explore how lifestyle habits, stress, and socio-environmental factors relate to academic performance, 
+         focusing on sleep, nutrition, physical activity, social influences, and climate conditions.",
+        
+        
+  )),
+  
+
   
   # Graph 1
   layout_columns(
