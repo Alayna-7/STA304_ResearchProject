@@ -183,9 +183,6 @@ server <- function(input, output, session) {
   })
   
   { #Graph 1
-    stress <- responses$perceived_stress
-    cgpa <- responses$CGPA_numeric
-    
     output$stress_plot <- renderPlot({
       
       # Retrieve respondents based on the subgroup (stress in this case)
