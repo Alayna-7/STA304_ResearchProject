@@ -106,6 +106,15 @@ var_info <- list(
   )
 )
 
+# P-Table
+
+corr_table <- data.frame(
+  Variables = c("Stress", "Sleep", "Exercise time", "Eating Quality", "Study Time", "Social Satisfaction", "Weather Affects"),
+  p_val = c(0.236, 0.673, 0.648, 0.255, 0.709, 0.389, 0.418),
+  lower_bound = c(-0.40, -0.22, -0.21, -0.45, -0.33, -0.39, -0.38),
+  upper_bound = c(0.10, 0.34, 0.34, 0.12, 0.22, 0.15, -0.16)
+)
+
 
 # UI design
 
@@ -148,13 +157,9 @@ ui <- page_fluid(
   ),
   
   # Significance Testing
-  card(
-    corr_table <- data.frame(
-    Variables = c("Stress", "Sleep", "Exercise time", "Eating Quality", "Study Time", "Social Satisfaction", "Weather Affects"),
-    p_val = c(-0.16, 0.673, 0.648, 0.255, 0.709, 0.389, 0.418),
-    lower_bound = c(-0.40, -0.22, -0.21, -0.45, -0.33, -0.39, -0.38),
-    upper_bound = c(0.10, 0.34, 0.34, 0.12, 0.22, 0.15, -0.16)
-  )),
+  card( card_header(h5("Significance Testing")),
+    tableOutput("corr_table")
+  ),
   
   # Graph 2
   layout_columns(
@@ -238,6 +243,10 @@ server <- function(input, output) {
     
     # Bottom text
     output$reading_note <- renderText({ info()$note })
+    
+    #P-Test Table
+    output$corr_table <- renderTable(corr_table, digits = 3)
+    
   }
     # Graph 2
     theme_data <- reactive({
