@@ -66,43 +66,65 @@ var_info <- list(
     title = "Perceived Stress vs Estimated CGPA",
     xlabel  = "Self-Reported Stress",
     note  = "Measured on a numerical scale from 1 to 10, where 1 = Very Low 5 = Neutral 10 = Very High. Results 
-    show that students with higher CGPAs are significantly less stressed compared to those with lower CGPAs."
+    show that students with higher CGPAs are significantly less stressed compared to those with lower CGPAs.",
+    ptestNote = "Given the P value and the 95% confidence interval, the results of our investigations for the 
+    relationship between perceived stress and estimated CGPA show a slight negative relation which is 
+    statistically insignificant as the value 0 is contained within the confidence interval."
   ),
   sleep_time = list(
     title = "Sleep vs Estimated CGPA",
     xlabel  = "Hours of Sleep per Night",
     note  = "Measures student's sleep duration in hours per night. Results show 
-    no linear relationship between sleep time and CGPA."
+    no linear relationship between sleep time and CGPA.",
+    ptestNote = "Given the P value and the 95% confidence interval, the results of our investigations for 
+    the relationship between hours of sleep and estimated CGPA show a slight positive relation which is 
+    statistically insignificant as the value 0 is contained within the confidence interval."
   ),
   exercise_time = list(
     title = "Exercise vs Estimated CGPA",
     xlabel  = "Hours spent Exercising",
     note  = "Measured student's exercise duration in hours on average in a week. Results show
-    a low trend line. Majority of students who have higher CGPAs spend less time exercising."
+    a low trend line. Majority of students who have higher CGPAs spend less time exercising.",
+    ptestNote = "Given the P value and the 95% confidence interval, the results of our investigations 
+    for the relationship between hours of exercise in a week and estimated CGPA show a slight positive
+    relation which is statistically insignificant as the value 0 is contained within the confidence interval."
   ),
   eating_quality = list(
     title = "Eating Quality vs Estimated CGPA",
     xlabel  = "Self-Reported Eating Quality",
     note  = "Measuredd on a numerical scale from 1 to 10 during midterm/exam season, where 1 = Very Low 5 = Neutral 10 = Very High.
-    Results show that students with low eating quality have higher CGPAs compared to those with higher eating quality."
+    Results show that students with low eating quality have higher CGPAs compared to those with higher eating quality.",
+    ptestNote = "Given the P value and the 95% confidence interval, the results of our investigations for the relationship 
+    between student’s eating quality and estimated CGPA show a slight negative relation which is statistically insignificant 
+    as the value 0 is contained within the confidence interval."
   ),
   study_time = list(
     title = "Hours Studying vs Estimated CGPA",
     xlabel  = "Hours spent Studying",
     note  = "Measures student's average studying duration during a week in hours. Results
-    display a no linear relationship bbetween CGPA and study duration."
+    display a no linear relationship bbetween CGPA and study duration.",
+    ptestNote = "Given the P value and the 95% confidence interval, the results
+    of our investigations for the relationship between student’s study time and 
+    estimated CGPA show a slight negative relation which is statistically insignificant 
+    as the value 0 is contained within the confidence interval."
   ),
   social_satisfaction = list(
     title = "Social Satisfaction vs Estimated CGPA",
     xlabel  = "Social Satisfaction",
     note  = "Measured on a numerical scale from 1 to 10, where 1 = Very Dissatisfied 5 = Neither satisfied or dissatisfied 10 = Very Satisfied.
-    Results show that students with higher CGPas are dissatisfied with their social life compared to those who are more satisifed."
+    Results show that students with higher CGPas are dissatisfied with their social life compared to those who are more satisifed.",
+    ptestNote = "Given the P value and the 95% confidence interval, the results of our investigations for the relationship between 
+    student’s social satisfaction and estimated CGPA show a slight negative relation which is statistically insignificant 
+    as the value 0 is contained within the confidence interval."
   ),
   weather_negatively = list(
     title = "Weather Effect vs Estimated CGPA",
     xlabel  = "Weather Negatively",
     note  = "Measured on a numerical scale from 1 to 10, where 1 = Not affected, 5 = Neutral 10 = Greatly affected.
-    Results show that students with higher CGPAs are not signifcantly affect by climate conditions compared to those with lower CGPAs."
+    Results show that students with higher CGPAs are not signifcantly affect by climate conditions compared to those with lower CGPAs.",
+    ptestNote = "Given the P value and the 95% confidence interval, the results of our investigations for the relationship between
+    the effect weather has on students and estimated CGPA show a slight negative relation which is statistically insignificant as
+    the value 0 is contained within the confidence interval."
   )
 )
 
@@ -111,8 +133,8 @@ var_info <- list(
 corr_table <- data.frame(
   Variables = c("Stress", "Sleep", "Exercise time", "Eating Quality", "Study Time", "Social Satisfaction", "Weather Affects"),
   p_val = c(0.236, 0.673, 0.648, 0.255, 0.709, 0.389, 0.418),
-  lower_bound = c(-0.40, -0.22, -0.21, -0.45, -0.33, -0.39, -0.38),
-  upper_bound = c(0.10, 0.34, 0.34, 0.12, 0.22, 0.15, -0.16)
+  lower_bound = c(-0.09, -0.00581, -0.21, -0.10, -0.02, -0.08, -0.07),
+  upper_bound = c(0.14, 0.00926, 0.34, 0.03, 0.01, 0.03, 0.03)
 )
 
 
@@ -120,7 +142,7 @@ corr_table <- data.frame(
 
 ui <- page_fluid(
   h1(strong("STA304")),
-  h4("Student Health & Academic Success"),
+  h2("Student Health & Academic Success"),
   theme = bs_theme(bg = "#211D25", fg = "#9F4A6C", 
                    card_bg = "#26222B", card_color = "#D8D8D8",
                    "font-size-base" = "0.8rem",
@@ -128,10 +150,13 @@ ui <- page_fluid(
                    "h4-font-size" = "1.5rem",
                    "h5-font-size" = "1.25rem"),
   # Introduction
-  card(p("As UofT students, we know that academic success looks different for everyone. But what factors influecnes one's success? 
-         We surveyed 58 STA304 students (through simple random sampling) to explore how lifestyle habits, stress, and socio-environmental factors relate to academic performance, 
-         Measured on a numerical scale from 1 to 10, where 1 = Not affected, 5 = Neutral 10 = Greatly affected.
-        Results show that students with higher CGPAs are not signifcantly affect by climate conditions compared to those with lower CGPAs"
+  card(card_header(h5("Introduction")),
+  p("As UofT students, we know that academic success looks different for everyone. But what factors influecnes one's success? 
+         We surveyed 58 STA304 students (through simple random sampling) to explore how lifestyle habits, stress, and socio-environmental factors relate to academic performance.
+         While ideally the survey would've been simple random sampling due to the constraints of this research project we used
+         convenience sampling so results can not be generalized to all students. Additionally because of our small sample many of the 
+         comparisons contain noise. We measured on a numerical scale from 1 to 10, where 1 = Not affected, 5 = Neutral 10 = Greatly affected.
+         Results show that students with higher CGPAs are not signifcantly affect by climate conditions compared to those with lower CGPAs"
   )),
   
   # Graph 1
@@ -157,8 +182,9 @@ ui <- page_fluid(
   ),
   
   # Significance Testing
-  card( card_header(h5("Significance Testing")),
-    tableOutput("corr_table")
+  card(card_header(h5("Significance Testing")),
+    tableOutput("corr_table"),
+    textOutput("testing_note")
   ),
   
   # Graph 2
@@ -245,7 +271,9 @@ server <- function(input, output) {
     output$reading_note <- renderText({ info()$note })
     
     #P-Test Table
-    output$corr_table <- renderTable(corr_table, digits = 3)
+    output$corr_table <- renderTable(corr_table, digits = 4)
+    output$testing_note <- renderText({ info()$ptestNote })
+    
     
   }
     # Graph 2
