@@ -24,6 +24,31 @@ responses <- subset(
   perceived_stress %in% 1:10 & is.finite(CGPA_numeric)
 )
 
+# Theme Graph
+theme_keywords <- list(
+  "Code1: Extracurriculars/\nCommitments" = "job|work(ing)?|(part|full).?time|shift|club|sport|team|volunteer|extracurricular|commit|family|responsib|commut|internship|co-op|society|practice",
+  "Code 2: Academics" = "course|class|exam|test|assignment|workload|difficult|professor|lecture|grade|homework|deadline|study|studying|major|program|content|midterm",
+  "Code 3: Lifestyle/Health" = "sleep|diet|eat|food|exercise|gym|sick|ill|health|tired|fatigue|injur|routine|social|friends|sociali|party|drink|time management",
+  "Code 4: Mental Health" = "depress|anxi|stress|mental|burn.?out|overwhelm|panic|therapy|adhd|motivat|lonel|sad|worr|pressure"
+)
+
+compute_theme_counts <- function(df) {
+  txt <- trimws(tolower(as.character(df$factors_affecting_performance)))
+  valid_txt <- txt[!is.na(txt) & txt != ""]
+  n_resp <- length(valid_txt)
+  
+  counts <- sapply(theme_keywords, function(pat) {
+    sum(grepl(pat, valid_txt, ignore.case = TRUE))
+  })
+
+  data.frame(
+    theme = names(theme_keywords),
+    n = as.integer(counts),
+    percentage = round(as.integer(counts) / n_resp * 100, 2),
+    n_resp = n_resp
+  )
+}
+
 # Graph switch
 
 var_choices <- c(
@@ -40,37 +65,44 @@ var_info <- list(
   perceived_stress = list(
     title = "Perceived Stress vs Estimated CGPA",
     xlabel  = "Self-Reported Stress",
-    note  = "Stress Example"
+    note  = "Measured on a numerical scale from 1 to 10, where 1 = Very Low 5 = Neutral 10 = Very High. Results 
+    show that students with higher CGPAs are significantly less stressed compared to those with lower CGPAs."
   ),
   sleep_time = list(
     title = "Sleep vs Estimated CGPA",
     xlabel  = "Hours of Sleep per Night",
-    note  = "Sleep Example"
+    note  = "Measures student's sleep duration in hours per night. Results show 
+    no linear relationship between sleep time and CGPA."
   ),
   exercise_time = list(
     title = "Exercise vs Estimated CGPA",
     xlabel  = "Hours spent Exercising",
-    note  = "Exercise Example"
+    note  = "Measured student's exercise duration in hours on average in a week. Results show
+    a low trend line. Majority of students who have higher CGPAs spend less time exercising."
   ),
   eating_quality = list(
     title = "Eating Quality vs Estimated CGPA",
     xlabel  = "Self-Reported Eating Quality",
-    note  = "Eating Example"
+    note  = "Measuredd on a numerical scale from 1 to 10 during midterm/exam season, where 1 = Very Low 5 = Neutral 10 = Very High.
+    Results show that students with low eating quality have higher CGPAs compared to those with higher eating quality."
   ),
   study_time = list(
     title = "Hours Studying vs Estimated CGPA",
     xlabel  = "Hours spent Studying",
-    note  = "Studing Example"
+    note  = "Measures student's average studying duration during a week in hours. Results
+    display a no linear relationship bbetween CGPA and study duration."
   ),
   social_satisfaction = list(
     title = "Social Satisfaction vs Estimated CGPA",
     xlabel  = "Social Satisfaction",
-    note  = "Social Example"
+    note  = "Measured on a numerical scale from 1 to 10, where 1 = Very Dissatisfied 5 = Neither satisfied or dissatisfied 10 = Very Satisfied.
+    Results show that students with higher CGPas are dissatisfied with their social life compared to those who are more satisifed."
   ),
   weather_negatively = list(
     title = "Weather Effect vs Estimated CGPA",
     xlabel  = "Weather Negatively",
-    note  = "Weather Example"
+    note  = "Measured on a numerical scale from 1 to 10, where 1 = Not affected, 5 = Neutral 10 = Greatly affected.
+    Results show that students with higher CGPAs are not signifcantly affect by climate conditions compared to those with lower CGPAs."
   )
 )
 
@@ -89,9 +121,8 @@ ui <- page_fluid(
   # Introduction
   card(p("As UofT students, we know that academic success looks different for everyone. But what factors influecnes one's success? 
          We surveyed 58 STA304 students (through simple random sampling) to explore how lifestyle habits, stress, and socio-environmental factors relate to academic performance, 
-         focusing on sleep, nutrition, physical activity, social influences, and climate conditions.",
-        
-        
+         Measured on a numerical scale from 1 to 10, where 1 = Not affected, 5 = Neutral 10 = Greatly affected.
+        Results show that students with higher CGPAs are not signifcantly affect by climate conditions compared to those with lower CGPAs",
   )),
   
   # Graph 1
@@ -121,11 +152,20 @@ ui <- page_fluid(
   
   # Graph 2
   layout_columns(
-    card(card_header(h5("Graph")),
+    card(
+      selectInput("theme_metric", "Show",
+                  choices = c("Count" = "count", "Percentage" = "pct")),
+      selectInput("theme_bar_colour", "Bar Colour",
+                  choices = c("Light Green" = "#60c498", "Blue-Purple" = "#7e91fc",
+                              "Cherry Red" = "#c46093", "Purple" = "#8b60c4")),
+      checkboxInput("theme_sort", "Sort Highest to Lowest", value = TRUE),
+      checkboxInput("theme_show_labels", "Show Labels", value = TRUE)
     ),
-    card(card_header(h5("Side"))
+    card(
+      plotOutput("theme_plot"),
+      textOutput("theme_summary")
     ),
-    col_widths = c(8, 4)
+    col_widths = c(4, 8)
   ),
   
   # Conclusion
@@ -192,7 +232,7 @@ server <- function(input, output) {
     
     # Bottom text
     output$reading_note <- renderText({ info()$note })
-    
+  }
     # Graph 2
     theme_data <- reactive({
       df <- compute_theme_counts(survey)
@@ -243,7 +283,6 @@ server <- function(input, output) {
         "how often each topic came up rather than splitting people into separate groups."
       )
     })
-  }
 }
 
 # Run 
