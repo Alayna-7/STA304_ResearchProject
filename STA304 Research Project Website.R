@@ -24,6 +24,56 @@ responses <- subset(
   perceived_stress %in% 1:10 & is.finite(CGPA_numeric)
 )
 
+# Graph switch
+
+var_choices <- c(
+  "Stress"              = "perceived_stress",
+  "Sleep"               = "sleep_time",
+  "Exercise Time"       = "exercise_time",
+  "Eating Quality"      = "eating_quality",
+  "Study Time"          = "study_time",
+  "Social Satisfaction" = "social_satisfaction",
+  "Weather Affects"     = "weather_negatively"
+)
+
+var_info <- list(
+  perceived_stress = list(
+    title = "Perceived Stress vs Estimated CGPA",
+    xlabel  = "Self-Reported Stress",
+    note  = "Stress Example"
+  ),
+  sleep_time = list(
+    title = "Sleep vs Estimated CGPA",
+    xlabel  = "Hours of Sleep per Night",
+    note  = "Sleep Example"
+  ),
+  exercise_time = list(
+    title = "Exercise vs Estimated CGPA",
+    xlabel  = "Hours spent Exercising",
+    note  = "Exercise Example"
+  ),
+  eating_quality = list(
+    title = "Eating Quality vs Estimated CGPA",
+    xlabel  = "Self-Reported Eating Quality",
+    note  = "Eating Example"
+  ),
+  study_time = list(
+    title = "Hours Studying vs Estimated CGPA",
+    xlabel  = "Hours spent Studying",
+    note  = "Studing Example"
+  ),
+  social_satisfaction = list(
+    title = "Social Satisfaction vs Estimated CGPA",
+    xlabel  = "Social Satisfaction",
+    note  = "Social Example"
+  ),
+  weather_negatively = list(
+    title = "Weather Effect vs Estimated CGPA",
+    xlabel  = "Weather Negatively",
+    note  = "Weather Example"
+  )
+)
+
 
 # UI design
 
@@ -44,20 +94,21 @@ ui <- page_fluid(
         
   )),
   
-
-  
   # Graph 1
   layout_columns(
-    card(card_header(h5("Card 1")),
-         checkboxInput("show_overlap", "Spread out overlapping dots", value = TRUE),
-         checkboxInput("show_trend", "Show trend line", value = FALSE),
-         radioButtons("axis_scale", "Y-axis scale",
-                      choices = c("Full (0-4)" = "full", "Zoomed (1.5-4)" = "zoom"),
-                      inline = TRUE),
-         selectInput("point_colour", "Dot colour",
-                     choices = c("Blue-Purple" = "#7e91fc", "Light Green" = "#60c498", "Cherry Red" = "#c46093", "Purple" = "#8b60c4"))         
+    card(
+         selectInput("variable", "Variable", choices = var_choices),
+         selectInput("point_colour", "Points Colour",
+                     choices = c("Blue-Purple" = "#7e91fc", "Light Green" = "#60c498", "Cherry Red" = "#c46093", "Purple" = "#8b60c4")),
+         selectInput("line_colour", "Trend Line Colour",
+                     choices = c("White" = "#FFF", "Blue-Purple" = "#7e91fc", "Light Green" = "#60c498", "Cherry Red" = "#c46093", "Purple" = "#8b60c4")),
+         sliderInput("axis_scale", "Y-axis Scale:",
+                     min = 0, max = 1.5,
+                     value = 0.5),
+         checkboxInput("show_overlap", "Spread out Dots", value = TRUE),
+         checkboxInput("show_trend", "Show Trend Line", value = FALSE)
          ),
-    card(card_header(h5("Perceived stress vs estimated CGPA")),
+    card(
          textOutput("stress_summary"),
          plotOutput("stress_plot"),
          textOutput("reading_note")
@@ -84,45 +135,52 @@ ui <- page_fluid(
 
 # Server
 server <- function(input, output) {
-  { #Graph 1
-    stress <- responses$perceived_stress
+  { 
+    #Graph 1
+    
+    variable_chosen <- reactive({
+      responses[[input$variable]]
+    })
+    info <- reactive(var_info[[input$variable]])
+      
     cgpa <- responses$CGPA_numeric
     
     output$stress_plot <- renderPlot({
-      validate(need(length(stress) > 0, "No complete responses are available."))
+      variable <- variable_chosen()
+      validate(need(length(variable) > 0, "No complete responses are available."))
       par(bg = "#26222B", col.axis = "#D8D8D8", col.lab = "#D8D8D8",
           col.main = "#D8D8D8", fg = "#D8D8D8")
-      point_x <- stress
+      point_x <- variable
       if (input$show_overlap) {
-        groups <- split(seq_along(stress), interaction(stress, cgpa, drop = TRUE))
+        groups <- split(seq_along(variable), interaction(variable, cgpa, drop = TRUE))
         for (rows in groups) {
           if (length(rows) > 1) {
-            point_x[rows] <- stress[rows] + seq(-0.22, 0.22, length.out = length(rows))
+            point_x[rows] <- variable[rows] + seq(-0.22, 0.22, length.out = length(rows))
           }
         }
       }
       
-      y_limits <- if (input$axis_scale == "zoom") c(1.5, 4) else c(0, 4)
+      y_limits <- c(input$axis_scale, 4)
       plot(
-        stress, cgpa, type = "n",
-        main = "Perceived Stress vs Estimated CGPA",
-        xlab = "Self-reported stress score (1–10)",
+        variable, cgpa, type = "n",
+        main = info()$title,
+        xlab = info()$xlabel,
         ylab = "Estimated CGPA (midpoint of reported range)",
         xlim = c(0.6, 10.4), ylim = y_limits,
         xaxt = "n", yaxs = "i", las = 1
       )
       axis(1, at = 1:10)
       
-      if (input$show_trend && length(unique(stress)) > 1 && length(stress) > 2) {
-        model <- lm(CGPA_numeric ~ perceived_stress, data = responses)
-        x <- seq(min(stress), max(stress), length.out = 100)
-        fit <- predict(model, data.frame(perceived_stress = x), interval = "confidence")
+      if (input$show_trend && length(unique(variable)) > 1 && length(variable) > 2) {
+        model <- lm(CGPA_numeric ~ variable, data = responses)
+        x <- seq(min(variable), max(variable), length.out = 100)
+        fit <- predict(model, data.frame(variable = x), interval = "confidence")
         
         polygon(
           c(x, rev(x)), c(fit[, "lwr"], rev(fit[, "upr"])),
-          col = adjustcolor("#FFF", alpha.f = 0.2), border = NA
+          col = adjustcolor(input$line_colour, alpha.f = 0.2), border = NA
         )
-        lines(x, fit[, "fit"], col = "#FFF", lwd = 2)
+        lines(x, fit[, "fit"], col = input$line_colour, lwd = 2)
       }
       
       points(
@@ -132,44 +190,8 @@ server <- function(input, output) {
       )
     })
     
-    output$stress_summary <- renderText({
-      n <- length(stress)
-      if (n < 3 || length(unique(stress)) < 2 || length(unique(cgpa)) < 2) {
-        return(sprintf(
-          "There are %d complete responses. There is too little variation or too few responses to assess the relationship.", n
-        ))
-      }
-      
-      result <- cor.test(stress, cgpa, method = "pearson")
-      r <- unname(result$estimate)
-      
-      direction <- if (r < 0) {
-        "Higher stress scores tended to go with lower estimated CGPAs."
-      } else if (r > 0) {
-        "Higher stress scores tended to go with higher estimated CGPAs."
-      } else {
-        "There was no linear trend between stress and estimated CGPA."
-      }
-      
-      evidence <- if (result$p.value >= 0.05) {
-        "The data do not provide clear evidence of a linear relationship."
-      } else {
-        "The data provide evidence of a linear relationship. The survey alone cannot establish cause and effect."
-      }
-      
-      sprintf("Among the %d respondents shown, the correlation was %.2f. %s %s",
-              n, r, direction, evidence)
-    })
-    
-    output$reading_note <- renderText({
-      overlap <- if (input$show_overlap) {
-        "Identical responses are spread slightly left and right so they can be seen."
-      } else {
-        "Respondents with the same stress score and CGPA range appear at the same position."
-      }
-      paste("Each dot represents one respondent.", overlap,
-            "CGPA is shown at the midpoint of the reported range.")
-    })
+    # Bottom text
+    output$reading_note <- renderText({ info()$note })
   }
 }
 
