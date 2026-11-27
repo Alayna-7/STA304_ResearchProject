@@ -23,6 +23,29 @@ responses <- subset(
   survey,
   perceived_stress %in% 1:10 & is.finite(CGPA_numeric)
 )
+theme_keywords <- list(
+  "Code1: Extracurriculars/Commitments" = "job|work(ing)?|(part|full).?time|shift|club|sport|team|volunteer|extracurricular|commit|family|responsib|commut|internship|co-op|society|practice",
+  "Code 2: Academics" = "course|class|exam|test|assignment|workload|difficult|professor|lecture|grade|homework|deadline|study|studying|major|program|content|midterm",
+  "Code 3: Lifestyle/Health" = "sleep|diet|eat|food|exercise|gym|sick|ill|health|tired|fatigue|injur|routine|social|friends|sociali|party|drink|time management",
+  "Code 4: Mental Health" = "depress|anxi|stress|mental|burn.?out|overwhelm|panic|therapy|adhd|motivat|lonel|sad|worr|pressure"
+)
+
+compute_theme_counts <- function(df) {
+  txt <- trimws(tolower(as.character(df$factors_affecting_performance)))
+  valid_txt <- txt[!is.na(txt) & txt != ""]
+  n_resp <- length(valid_txt)
+  
+  counts <- sapply(theme_keywords, function(pat) {
+    sum(grepl(pat, valid_txt, ignore.case = TRUE))
+  })
+  
+  data.frame(
+    theme = names(theme_keywords),
+    n = as.integer(counts),
+    percentage = round(as.integer(counts) / n_resp * 100, 2),
+    n_resp = n_resp
+  )
+}
 
 # Graph switch
 
@@ -129,11 +152,20 @@ ui <- page_fluid(
   
   # Graph 2
   layout_columns(
-    card(card_header(h5("Graph")),
+    card(
+      selectInput("theme_metric", "Show",
+                  choices = c("Count" = "count", "Percentage" = "pct")),
+      selectInput("theme_bar_colour", "Bar Colour",
+                  choices = c("Light Green" = "#60c498", "Blue-Purple" = "#7e91fc",
+                              "Cherry Red" = "#c46093", "Purple" = "#8b60c4")),
+      checkboxInput("theme_sort", "Sort Highest to Lowest", value = TRUE),
+      checkboxInput("theme_show_labels", "Show Labels", value = TRUE)
     ),
-    card(card_header(h5("Side"))
+    card(
+      plotOutput("theme_plot"),
+      textOutput("theme_summary")
     ),
-    col_widths = c(8, 4)
+    col_widths = c(4, 8)
   ),
   
   # Conclusion
@@ -201,6 +233,56 @@ server <- function(input, output) {
     # Bottom text
     output$reading_note <- renderText({ info()$note })
   }
+  # Graph 2
+  theme_data <- reactive({
+    df <- compute_theme_counts(survey)
+    if (input$theme_sort) {
+      df <- df[order(df$n), ]
+    } else {
+      df <- df[nrow(df):1, ]
+    }
+    df
+  })
+  
+  output$theme_plot <- renderPlot({
+    df <- theme_data()
+    par(bg = "#26222B", col.axis = "#D8D8D8", col.lab = "#D8D8D8",
+        col.main = "#D8D8D8", fg = "#D8D8D8", mar = c(4.5, 15, 3, 4))
+    
+    vals <- if (input$theme_metric == "pct") df$percentage else df$n
+    xlab_txt <- if (input$theme_metric == "pct") "Percentage (%)" else "Number of Responses"
+    
+    bp <- barplot(
+      vals,
+      names.arg = df$theme,
+      horiz = TRUE,
+      las = 1,
+      col = adjustcolor(input$theme_bar_colour, alpha.f = 0.85),
+      border = NA,
+      xlim = c(0, max(vals) * 1.25),
+      xlab = xlab_txt,
+      main = "Themes in Written Responses"
+    )
+    
+    if (input$theme_show_labels) {
+      text(vals, bp, labels = paste0(df$n, " (", df$percentage, "%)"),
+           pos = 4, col = "#D8D8D8", cex = 0.9)
+    }
+  })
+  
+  output$theme_summary <- renderText({
+    df <- theme_data()
+    top <- df[which.max(df$n), ]
+    clean_top <- sub("^Code [0-9]+: ", "", top$theme)
+    
+    paste0(
+      "When students explained in their own words what affects their grades, ",
+      clean_top, " came up the most (", top$n, " out of ", df$n_resp[1],
+      " students who answered, or ", top$percentage,
+      "%). Because students could mention more than one factor, these bars show ",
+      "how often each topic came up rather than splitting people into separate groups."
+    )
+  })
 }
 
 # Run 
