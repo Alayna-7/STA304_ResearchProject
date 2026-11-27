@@ -122,7 +122,7 @@ ui <- page_fluid(
   card(p("As UofT students, we know that academic success looks different for everyone. But what factors influecnes one's success? 
          We surveyed 58 STA304 students (through simple random sampling) to explore how lifestyle habits, stress, and socio-environmental factors relate to academic performance, 
          Measured on a numerical scale from 1 to 10, where 1 = Not affected, 5 = Neutral 10 = Greatly affected.
-        Results show that students with higher CGPAs are not signifcantly affect by climate conditions compared to those with lower CGPAs",
+        Results show that students with higher CGPAs are not signifcantly affect by climate conditions compared to those with lower CGPAs"
   )),
   
   # Graph 1
@@ -150,10 +150,10 @@ ui <- page_fluid(
   # Significance Testing
   card(
     corr_table <- data.frame(
-    Variables = c("Stress", "Sleep", "Exercise time", "Eating Quality", "Study Time", "Social Satisfaction, Weather Affects"),
+    Variables = c("Stress", "Sleep", "Exercise time", "Eating Quality", "Study Time", "Social Satisfaction", "Weather Affects"),
     p_val = c(-0.16, 0.673, 0.648, 0.255, 0.709, 0.389, 0.418),
     lower_bound = c(-0.40, -0.22, -0.21, -0.45, -0.33, -0.39, -0.38),
-    upper_bound = c(0.10, 0.34, 0.34, 0.12, 0.22, 0.15, -0.16),
+    upper_bound = c(0.10, 0.34, 0.34, 0.12, 0.22, 0.15, -0.16)
   )),
   
   # Graph 2
