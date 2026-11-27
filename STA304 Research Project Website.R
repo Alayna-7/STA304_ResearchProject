@@ -96,7 +96,8 @@ ui <- page_fluid(
   # Introduction
   card(p("As UofT students, we know that academic success looks different for everyone. But what factors influecnes one's success? 
          We surveyed 58 STA304 students (through simple random sampling) to explore how lifestyle habits, stress, and socio-environmental factors relate to academic performance, 
-         focusing on sleep, nutrition, physical activity, social influences, and climate conditions.",
+         focusing on sleep, nutrition, physical activity, social influences, and climate conditions. Qualitative data was measured on a numerical scale from 1 to 10, while quantative 
+         data was measured in hours. Sleep waa measured in hour per night, physical activity was measured in hours per week, studying duration measured in hours in a week.",
         
         
   )),
