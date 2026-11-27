@@ -40,37 +40,44 @@ var_info <- list(
   perceived_stress = list(
     title = "Perceived Stress vs Estimated CGPA",
     xlabel  = "Self-Reported Stress",
-    note  = "Stress Example"
+    note  = "Measured on a numerical scale from 1 to 10, where 1 = Very Low 5 = Neutral 10 = Very High. Results
+    show that students with higher CGPAs are significantly less stressed compared to those with lower CGPAs."
   ),
   sleep_time = list(
     title = "Sleep vs Estimated CGPA",
     xlabel  = "Hours of Sleep per Night",
-    note  = "Sleep Example"
+    note  = "Measures student's sleep duration in hours per night. Results show
+    no linear relationship between sleep time and CGPA."
   ),
   exercise_time = list(
     title = "Exercise vs Estimated CGPA",
     xlabel  = "Hours spent Exercising",
-    note  = "Exercise Example"
+    note  = "Measured student's exercise duration in hours on average in a week. Results show
+    a low trend line. Majority of students who have higher CGPAs spend less time exercising."
   ),
   eating_quality = list(
     title = "Eating Quality vs Estimated CGPA",
     xlabel  = "Self-Reported Eating Quality",
-    note  = "Eating Example"
+    note  = "Measuredd on a numerical scale from 1 to 10 during midterm/exam season, where 1 = Very Low 5 = Neutral 10 = Very High.
+    Results show that students with low eating quality have higher CGPAs compared to those with higher eating quality."
   ),
   study_time = list(
     title = "Hours Studying vs Estimated CGPA",
     xlabel  = "Hours spent Studying",
-    note  = "Studing Example"
+    note  = "Measures student's average studying duration during a week in hours. Results
+    display a no linear relationship bbetween CGPA and study duration."
   ),
   social_satisfaction = list(
     title = "Social Satisfaction vs Estimated CGPA",
     xlabel  = "Social Satisfaction",
-    note  = "Social Example"
+    note  = "Measured on a numerical scale from 1 to 10, where 1 = Very Dissatisfied 5 = Neither satisfied or dissatisfied 10 = Very Satisfied.
+    Results show that students with higher CGPas are dissatisfied with their social life compared to those who are more satisifed."
   ),
   weather_negatively = list(
     title = "Weather Effect vs Estimated CGPA",
     xlabel  = "Weather Negatively",
-    note  = "Weather Example"
+    note  = "Measured on a numerical scale from 1 to 10, where 1 = Not affected, 5 = Neutral 10 = Greatly affected.
+    Results show that students with higher CGPAs are not signifcantly affect by climate conditions compared to those with lower CGPAs."
   )
 )
 
