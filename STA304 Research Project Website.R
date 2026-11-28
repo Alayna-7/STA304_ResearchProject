@@ -251,7 +251,10 @@ ui <- page_fluid(
   ),
   
   # Conclusion
-  card(p("outro to study"))
+  card(card_header(h5("Our results")),
+  
+  p("Although we observed relationships between CGPA and variables like stress, our results are not statistically significant. Based on our significant table, the p-values within the 95% CI reveal no significant conclusion.
+  Additionally, inaccurate survey responses and external factors, like course difficulty and time management can influence our findings. Overall, academic success can depend on external factors beyond those investigated in our study."))
   
 )
 
