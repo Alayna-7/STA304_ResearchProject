@@ -1,6 +1,0 @@
-{
-  "R": {
-    renv::init()
-    renv::snapshot()
-  },
-}
