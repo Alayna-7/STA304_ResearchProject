@@ -153,10 +153,9 @@ ui <- page_fluid(
   card(card_header(h5("Introduction")),
   p("As UofT students, we know that academic success looks different for everyone. But what factors influecnes one's success? 
          We surveyed 58 STA304 students (through simple random sampling) to explore how lifestyle habits, stress, and socio-environmental factors relate to academic performance.
-         While ideally the survey would've been simple random sampling due to the constraints of this research project we used
-         convenience sampling so results can not be generalized to all students. Additionally because of our small sample many of the 
-         comparisons contain noise. We measured on a numerical scale from 1 to 10, where 1 = Not affected, 5 = Neutral 10 = Greatly affected.
-         Results show that students with higher CGPAs are not signifcantly affect by climate conditions compared to those with lower CGPAs"
+         Qualitative responses used a 1–10 scale, while sleep, physical activity, and study time were measured in hours.
+         Due to the constraints of this research project we used convenience sampling to ensure our results are not generalized to all students. Additionally, our small sample contributes to
+         comparisons containing noise."
   )),
   
   # Filtering and display controls
