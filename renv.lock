@@ -1,5 +1,0 @@
-{
-renv::init()
-
-renv::snapshot()
-}
