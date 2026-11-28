@@ -1,7 +1,3 @@
-install.packages("renv")
-
 renv::init()
-
-install.packages(c("shiny", "bslib"))
 
 renv::snapshot()
