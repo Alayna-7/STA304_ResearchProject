@@ -159,50 +159,96 @@ ui <- page_fluid(
          Results show that students with higher CGPAs are not signifcantly affect by climate conditions compared to those with lower CGPAs"
   )),
   
-  # Graph 1
-  layout_columns(
-    card(
-         selectInput("variable", "Variable", choices = var_choices),
-         selectInput("point_colour", "Points Colour",
-                     choices = c("Blue-Purple" = "#7e91fc", "Light Green" = "#60c498", "Cherry Red" = "#c46093", "Purple" = "#8b60c4")),
-         selectInput("line_colour", "Trend Line Colour",
-                     choices = c("White" = "#FFF", "Blue-Purple" = "#7e91fc", "Light Green" = "#60c498", "Cherry Red" = "#c46093", "Purple" = "#8b60c4")),
-         sliderInput("axis_scale", "Y-axis Scale:",
-                     min = 0, max = 1.5,
-                     value = 0.5),
-         checkboxInput("show_overlap", "Spread out Dots", value = TRUE),
-         checkboxInput("show_trend", "Show Trend Line", value = FALSE)
-         ),
-    card(
-         textOutput("stress_summary"),
-         plotOutput("stress_plot"),
-         textOutput("reading_note")
-         ),
-    col_widths = c(4, 8)
+  # Filtering and display controls
+  # We can filter based on academic performance factors, and select which graphs we want to display.
+  card(
+    card_header(h5("Filtering & Display Controls")),
+    
+    # For filtering performance factors
+    layout_columns(
+      selectInput(
+        "filter_variable",
+        "Factors affecting academic performance", 
+        choices = c(
+          "All respondents",
+          "Extracurriculars/Commitments",
+          "Academics",
+          "Lifestyle/Health",
+          "Mental Health"
+        ),
+        selectize = FALSE
+      ),
+      
+      # For selecting which graphs we display
+      selectInput(
+        "graph_display",
+        "Display graphs",
+        choices = c(
+          "Both graphs" = "both",
+          "Graph 1 only" = "graph1",
+          "Graph 2 only" = "graph2"
+        )
+      ),
+      
+      col_widths = c(6,6)
+    ),
+    
+    textOutput("respondent_count"),
+    actionButton("reset_filters", "Reset filters")
   ),
   
+  
+  # Graph 1
+  conditionalPanel(
+    condition = "input.graph_display == 'both' || input.graph_display == 'graph1'",
+    layout_columns(
+      card(
+           selectInput("variable", "Variable", choices = var_choices),
+           selectInput("point_colour", "Points Colour",
+                       choices = c("Blue-Purple" = "#7e91fc", "Light Green" = "#60c498", "Cherry Red" = "#c46093", "Purple" = "#8b60c4")),
+           selectInput("line_colour", "Trend Line Colour",
+                       choices = c("White" = "#FFF", "Blue-Purple" = "#7e91fc", "Light Green" = "#60c498", "Cherry Red" = "#c46093", "Purple" = "#8b60c4")),
+           sliderInput("axis_scale", "Y-axis Scale:",
+                       min = 0, max = 1.5,
+                       value = 0.5),
+           checkboxInput("show_overlap", "Spread out Dots", value = TRUE),
+           checkboxInput("show_trend", "Show Trend Line", value = FALSE)
+           ),
+      card(
+           textOutput("stress_summary"),
+           plotOutput("stress_plot"),
+           textOutput("reading_note")
+           ),
+      col_widths = c(4, 8)
+    ),
+  ),
+    
   # Significance Testing
   card(card_header(h5("Significance Testing")),
     tableOutput("corr_table"),
     textOutput("testing_note")
   ),
-  
+
+    
   # Graph 2
-  layout_columns(
-    card(
-      selectInput("theme_metric", "Show",
-                  choices = c("Count" = "count", "Percentage" = "pct")),
-      selectInput("theme_bar_colour", "Bar Colour",
-                  choices = c("Light Green" = "#60c498", "Blue-Purple" = "#7e91fc",
-                              "Cherry Red" = "#c46093", "Purple" = "#8b60c4")),
-      checkboxInput("theme_sort", "Sort Highest to Lowest", value = TRUE),
-      checkboxInput("theme_show_labels", "Show Labels", value = TRUE)
+  conditionalPanel(
+    condition = "input.graph_display == 'both' || input.graph_display == 'graph2'",
+    layout_columns(
+      card(
+        selectInput("theme_metric", "Show",
+                    choices = c("Count" = "count", "Percentage" = "pct")),
+        selectInput("theme_bar_colour", "Bar Colour",
+                    choices = c("Light Green" = "#60c498", "Blue-Purple" = "#7e91fc",
+                                "Cherry Red" = "#c46093", "Purple" = "#8b60c4")),
+        checkboxInput("theme_sort", "Sort Highest to Lowest", value = TRUE),
+        checkboxInput("theme_show_labels", "Show Labels", value = TRUE)
+      ),
+      card(
+        plotOutput("theme_plot"),
+        textOutput("theme_summary")
+      ),
+      col_widths = c(4, 8)
     ),
-    card(
-      plotOutput("theme_plot"),
-      textOutput("theme_summary")
-    ),
-    col_widths = c(4, 8)
   ),
   
   # Conclusion
@@ -211,19 +257,73 @@ ui <- page_fluid(
 )
 
 # Server
-server <- function(input, output) {
+server <- function(input, output, session) {
+  # Reset filtering/display controls to default values
+  observeEvent(input$reset_filters, {
+    # Reset filter
+    updateSelectInput(session, "filter_variable", selected = "All respondents")
+    
+    # Reset graph display selection
+    updateSelectInput(session, "graph_display", selected = "both")
+    
+  })
+  
+  # Filter respondents by specified performance factor
+  filtered_data <- reactive({
+    req(input$filter_variable)
+    
+    if (input$filter_variable == "All respondents"){
+      return(survey)
+    }
+    
+    theme_map <- c(
+      "Extracurriculars/Commitments" = "Code1: Extracurriculars/\nCommitments",
+      "Academics" = "Code 2: Academics",
+      "Lifestyle/Health" = "Code 3: Lifestyle/Health",
+      "Mental Health" = "Code 4: Mental Health"
+    )
+    
+    pattern <- theme_keywords[[theme_map[[input$filter_variable]]]]
+    
+    matches <- grepl(
+      pattern,
+      survey$factors_affecting_performance,
+      ignore.case = TRUE
+    )
+    
+    survey[matches, , drop = FALSE]
+    
+  })
+  
+  
+  # Display number of respondents in selected subgroup
+  output$respondent_count <- renderText({
+    sprintf(
+      "Showing %d of %d respondents",
+      nrow(filtered_data()),
+      nrow(survey)
+    )
+  })
+  
   { 
     #Graph 1
+    responses <- reactive({
+      subset(
+        filtered_data(),
+        perceived_stress %in% 1:10 & is.finite(CGPA_numeric)
+      )
+    })
     
     variable_chosen <- reactive({
-      responses[[input$variable]]
+      responses()[[input$variable]]
     })
     info <- reactive(var_info[[input$variable]])
       
-    cgpa <- responses$CGPA_numeric
+    cgpa <- reactive(responses()$CGPA_numeric)
     
     output$stress_plot <- renderPlot({
       variable <- variable_chosen()
+      cgpa <- cgpa()
       validate(need(length(variable) > 0, "No complete responses are available."))
       par(bg = "#26222B", col.axis = "#D8D8D8", col.lab = "#D8D8D8",
           col.main = "#D8D8D8", fg = "#D8D8D8")
@@ -249,7 +349,7 @@ server <- function(input, output) {
       axis(1, at = 1:10)
       
       if (input$show_trend && length(unique(variable)) > 1 && length(variable) > 2) {
-        model <- lm(CGPA_numeric ~ variable, data = responses)
+        model <- lm(CGPA_numeric ~ variable, data = responses())
         x <- seq(min(variable), max(variable), length.out = 100)
         fit <- predict(model, data.frame(variable = x), interval = "confidence")
         
@@ -278,7 +378,7 @@ server <- function(input, output) {
   }
     # Graph 2
     theme_data <- reactive({
-      df <- compute_theme_counts(survey)
+      df <- compute_theme_counts(filtered_data())
       if (input$theme_sort) {
         df <- df[order(df$n), ]
       } else {
