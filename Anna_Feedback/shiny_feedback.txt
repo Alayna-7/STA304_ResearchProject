@@ -1,0 +1,38 @@
+Total: 6.45 / 7
+
+AI DISCLOSURE
+I used an AI tool (Claude) to help turn my spoken and typed notes into more detailed written feedback. I did not upload your project, your code, or any part of your app into an LLM. The AI only expanded and clarified my own comments so I could return faster and more detailed feedback. The marks and the judgments behind them are mine.
+
+RUBRIC BREAKDOWN
+
+Deployment & Accessibility (1 / 1)
+
+Interactive Plots (2.5 / 2.5)
+
+Filtering & Display Controls (1.5 / 1.5)
+
+Interpretation of Results (0.65 / 1)
+- Interpretations accompany the key outputs and are understandable: 0.25 / 0.6
+- Axes, legends and interpretations use readable variable names: 0.4 / 0.4
+Comment: The stress and CGPA conclusion is confusing, and the thematic analysis codes are vague and not defined on the website. See comments 3 and 4.
+
+Organization & Usability (0.8 / 1)
+- Logically organized and easy to navigate: 0.5 / 0.5
+- Plots properly labelled and the app is polished: 0.3 / 0.5
+Comment: There is a typo in the introduction, and the scatterplot defaults to jittered points. See comments 1 and 2.
+
+
+DETAILED COMMENTS
+
+1. Typo
+There is a typo in the introduction: "But what factors influecnes one's success?"
+
+2. Jitter as the default
+I think it is weird to have "spread out dots" as the default. It is not obvious that self-reported stress is not a continuous variable from 1 to 10, and you do not state it explicitly. If you want to add such an option, it is fine to have a jitter button, but it should be off by default and clearly labelled. What would be even better is to draw a larger dot for the options that students picked more often, instead of jittering. That makes it explicit that the responses fall on ordinal values.
+
+3. Stress and CGPA conclusion
+You write: "Given the P value and the 95% confidence interval, the results of our investigations for the relationship between perceived stress and estimated CGPA show a slight negative relation which is statistically insignificant as the value 0 is contained within the confidence interval."
+I would argue that, given all of your p-values are greater than 0.05, you cannot conclude there is a relationship. You do say this in your results, but the paragraph I quoted is confusing, because it first says there is a slight negative relation and then says it is not statistically significant. State the conclusion directly. For example, there is no evidence of a relationship between perceived stress and estimated CGPA.
+
+4. Thematic analysis
+Since thematic analysis is subjective, it would be interesting for you to give example quotes that belong to each theme, so we can understand how mental health, extracurriculars and commitments, lifestyle and health, and so on affect grades. At the current setup it is quite vague, especially since the codes are not well defined on the website. Define each code in a sentence and show one or two representative quotes (keep them de-identified).
